@@ -33,18 +33,15 @@ html.on-pond body {
   left: var(--edge);
   bottom: clamp(104px, 17svh, 180px);
   width: min(37vw, 560px);
-  pointer-events: none;
-  visibility: hidden;
+  pointer-events: none; /* still there for the Tab key and for screen readers */
   opacity: 0;
   transform: translateY(14px);
   transition:
     opacity 0.45s,
-    transform 0.6s var(--ease-switch),
-    visibility 0.45s;
+    transform 0.6s var(--ease-switch);
 }
 .pond .scene.on {
   pointer-events: auto;
-  visibility: visible;
   opacity: 1;
   transform: none;
   transition:
@@ -303,7 +300,9 @@ html.on-pond body {
   max-width: 720px;
   margin: 0 var(--edge) 96px;
   opacity: 1;
-  visibility: visible;
   transform: none;
   pointer-events: auto;
+}
+.pond-flat .pond .scene::before {
+  display: none;
 }

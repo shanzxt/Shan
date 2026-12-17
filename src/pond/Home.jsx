@@ -131,7 +131,12 @@ export default function Home() {
   }, [])
 
   // Menu links on this page change only the hash.
+  const first = useRef(true)
   useEffect(() => {
+    if (first.current) {
+      first.current = false // the scene itself opens at the right place
+      return
+    }
     if (hash) dispatchEvent(new CustomEvent("pond:go", { detail: hash.slice(1), cancelable: true }))
   }, [hash])
 
