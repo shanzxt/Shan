@@ -103,6 +103,15 @@ html.on-pond body {
   width: auto;
   bottom: clamp(120px, 21svh, 230px);
 }
+/* soft dark ground behind the words, only where the picture is bright */
+.pond #day-29::before,
+.pond .end::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -90px -120px -200px calc(var(--edge) * -1);
+  background: radial-gradient(ellipse at 30% 60%, rgb(9 26 18 / 0.62), transparent 70%);
+}
 .pond .hero > p {
   margin-top: 26px;
   max-width: 31ch;
@@ -174,6 +183,15 @@ html.on-pond body {
   padding-top: 14px;
   font:
     480 17px/1.4 var(--font-mono);
+}
+/* a tall invisible area makes the thin line easy to hit */
+.pond .day::before {
+  content: "";
+  position: absolute;
+  inset: -18px 0 -10px;
+}
+.pond .day {
+  cursor: pointer;
 }
 .pond .day b {
   font-weight: 560;

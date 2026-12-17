@@ -233,7 +233,7 @@ export function startPond({ canvas, calm, screens, onFrame }) {
   }
 
   // ---- stems and two roots: 41 leaves drink from one root, 3 from the other
-  const ROOT = [new THREE.Vector3(1.5, -DEPTH + 0.25, -0.8), new THREE.Vector3(4.15, -DEPTH + 0.25, 0.5)]
+  const ROOT = [new THREE.Vector3(1.5, -DEPTH + 0.25, -0.8), new THREE.Vector3(4.0, -DEPTH + 0.3, -0.2)]
   {
     const tube = new THREE.CylinderGeometry(1, 1, 1, 6, 40, true).translate(0, 0.5, 0)
     const g = new THREE.InstancedBufferGeometry()
@@ -263,7 +263,7 @@ export function startPond({ canvas, calm, screens, onFrame }) {
     const rg = new THREE.InstancedBufferGeometry()
     const kn = new THREE.IcosahedronGeometry(1, 5)
     rg.setAttribute("position", kn.attributes.position)
-    rg.setAttribute("iA", new THREE.InstancedBufferAttribute(new Float32Array([...ROOT[0], 0.44, ...ROOT[1], 0.2]), 4))
+    rg.setAttribute("iA", new THREE.InstancedBufferAttribute(new Float32Array([...ROOT[0], 0.44, ...ROOT[1], 0.26]), 4))
     rg.setAttribute("iB", new THREE.InstancedBufferAttribute(new Float32Array([0, 1]), 1))
     rg.instanceCount = 2
     add(rg, {

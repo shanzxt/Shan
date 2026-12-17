@@ -140,92 +140,21 @@ body {
   background-size: 64px 64px;
 }
 
-/* ticker tape / marquee: CSS-driven, paused on hover, static under
-   reduced motion (components render a static line instead) */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-.marquee-pause:hover .animate-marquee,
-.marquee-pause:focus-within .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* LED status pip */
-@keyframes led {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-.led {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--color-accent);
-  box-shadow: 0 0 8px var(--color-accent);
-  animation: led 2.4s ease-in-out infinite;
-}
-
-/* Probe cursor: native cursor hidden only while the probe is running
-   (fine pointer, not reduced motion, not switched off). */
-html.probe-on,
-html.probe-on * {
-  cursor: none !important;
-}
-html.probe-on input,
-html.probe-on textarea {
-  cursor: text !important;
-}
-
-/* CRT mode (Konami code easter egg): scanlines + phosphor bloom. Static —
-   nothing flickers. */
-html.crt body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-}
-/* backdrop-filter on the overlay, not `filter` on #root: a filter would
-   make #root the containing block for every fixed element (header, probe) */
-html.crt body::after {
-  backdrop-filter: saturate(1.25) contrast(1.05);
-}
-html.crt #root {
-  text-shadow: 0 0 6px rgba(255, 176, 0, 0.35);
-}
-
-/* Route change: a scanline "channel switch" wipe (View Transitions API). */
+/* Page change: a soft fade. */
 ::view-transition-old(root) {
-  animation: vt-out 0.32s var(--ease-switch) both;
+  animation: vt-out 0.35s ease both;
 }
 ::view-transition-new(root) {
-  animation: vt-in 0.42s var(--ease-sweep) both;
+  animation: vt-in 0.6s ease both;
 }
 @keyframes vt-out {
   to {
     opacity: 0;
-    transform: scale(1, 0.985);
-    filter: brightness(1.6);
   }
 }
 @keyframes vt-in {
   from {
-    clip-path: inset(0 0 100% 0);
+    opacity: 0;
   }
 }
 ::view-transition-group(*) {
@@ -328,13 +257,9 @@ html.crt #root {
   animation: pixel-ripple 0.9s var(--ease-sweep) both;
 }
 /* Morning-after pages. Keep the shared home components independent. */
-body:has(.morning){background-image:none}
-body:has(.morning) [aria-hidden="true"].fixed.pointer-events-none{display:none!important}
-html.probe-on:has(.morning),html.probe-on:has(.morning) *{cursor:auto!important}
-html.crt:has(.morning) body::after{display:none}
-html.crt:has(.morning) #root{text-shadow:none}
 .morning{color:var(--color-paper);font-family:var(--font-body);font-size:20px;font-optical-sizing:auto}
-.morning-shell{width:min(100%,1280px);margin-inline:auto;padding:clamp(100px,12vw,152px) clamp(20px,4.5vw,64px) 48px}
+.morning-shell{padding:clamp(112px,11vw,168px) clamp(24px,5vw,96px) 40px}
+.issue-page{padding-top:clamp(40px,6vw,96px)}
 .morning .interface,.morning button,.morning input,.morning summary{font-family:var(--font-mono);font-size:15px}
 .morning .readout{font-size:15px;text-transform:none;letter-spacing:0;font-variation-settings:normal}
 .morning :is(h1,h2,h3){font-family:var(--font-display);font-weight:400!important;font-optical-sizing:auto;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.1!important;font-stretch:normal!important}
@@ -368,7 +293,6 @@ html.crt:has(.morning) #root{text-shadow:none}
 .morning .glow{ text-shadow:none }
 .morning .led,.morning .text-outline{display:none}
 .morning .text-xs,.morning .text-sm,.morning [class*="text-[1"],.morning .readout{font-size:max(15px,1em)}
-.morning .font-mono{font-variant-numeric:tabular-nums}
 .morning [class*="text-paper/"]{color:var(--color-paper)}
 .morning [class*="text-accent/"]{color:var(--color-accent)}
 .morning [class*="text-teal/"]{color:var(--color-teal)}
@@ -392,8 +316,3 @@ html.crt:has(.morning) #root{text-shadow:none}
 @media(prefers-reduced-motion:reduce){.morning *{scroll-behavior:auto!important}}
 
 /* Inner routes use a short crossfade rather than the old channel wipe. */
-:root:has(.morning)::view-transition-old(root){animation:morning-fade-out .2s ease both}
-:root:has(.morning)::view-transition-new(root){animation:morning-fade-in .25s ease both}
-@keyframes morning-fade-out{to{opacity:0}}
-@keyframes morning-fade-in{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){:root:has(.morning)::view-transition-old(root),:root:has(.morning)::view-transition-new(root){animation:none!important}}

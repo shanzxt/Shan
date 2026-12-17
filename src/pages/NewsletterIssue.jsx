@@ -1,7 +1,8 @@
 import { Suspense, lazy, useMemo, useRef } from "react"
 import { useParams } from "react-router-dom"
 import Footer from "../components/Footer"
-import { ArrowLeft, ArrowUpRight } from "lucide-react"
+import IssueCover from "../components/IssueCover"
+import { ArrowUpRight } from "lucide-react"
 import { issuesByDate } from "../data/newsletter"
 import { IssueBody, Lightbox, useLightbox } from "../components/IssueContent"
 import { links } from "../data/links"
@@ -22,15 +23,6 @@ function NavPanel({issue, direction}) {
  <span className="interface">{direction === "prev" ? "Previous issue" : "Next issue"}</span>
  <span className="block text-2xl mt-2">{issue.title}</span></TransitionLink>
 }
-function IssueMasthead({issue}) {
- return <header className="morning-heading issue-masthead">
-  <p className="interface">Issue {issue.number} · {issue.date}{issue.readingTime && <> · {issue.readingTime}</>}</p>
-  <h1>{issue.title}</h1>
-  {issue.hook && <p className="issue-hook">{issue.hook}</p>}
-  <p className="interface">Shantanu Somwanshi</p>
- </header>
-}
-
 export default function NewsletterIssue() {
   const { slug } = useParams()
   const index = issuesByDate.findIndex((i) => i.id === slug)
@@ -50,17 +42,8 @@ export default function NewsletterIssue() {
 
   return (
     <>
+      <IssueCover issue={issue} />
       <div className="morning morning-shell issue-page">
-        <TransitionLink
-          to="/newsletters"
-          className="group readout inline-flex items-center gap-1.5 text-paper/60 transition-colors hover:text-accent print:hidden"
-        >
-          <ArrowLeft size={13} className="transition-transform group-hover:-translate-x-0.5" />
-          all issues
-        </TransitionLink>
-
-        <IssueMasthead issue={issue} />
-
         <div className="reading-grid">
           <aside className="reading-rail">
             <TocRail headings={headings} active={active} />
@@ -120,7 +103,7 @@ export default function NewsletterIssue() {
             <ReadingRecorder targetRef={articleRef} headingIds={headingIds} />
           </aside>
         </div>
-        <Footer inner />
+        <Footer />
       </div>
       <Lightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
     </>

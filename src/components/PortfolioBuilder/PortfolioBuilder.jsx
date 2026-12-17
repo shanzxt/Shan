@@ -11,5 +11,5 @@ export default function PortfolioBuilder() {
  <a href="#fund-picker" className="interface mt-5 inline-block underline">Go to fund picker ↓</a>
  </header><details className="intro-lesson"><summary>The idea</summary><div className="py-8"><IntroAnimation /></div></details>
  <section id="fund-picker" className="scroll-mt-24 mt-16"><FundPickerTool /><ToolDisclaimer className="mt-8" /></section>
- <UnderTheHood /><Footer inner /></div>
+ <UnderTheHood /><Footer /></div>
 }

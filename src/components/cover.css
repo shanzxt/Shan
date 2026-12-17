@@ -1,0 +1,118 @@
+.cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: min(92svh, 62vw);
+  min-height: 560px;
+  padding: 0 clamp(24px, 5vw, 96px) clamp(48px, 9svh, 110px);
+  color: #f3f1e4;
+  background: #12443a;
+}
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.cover div {
+  position: relative;
+  width: min(40vw, 760px);
+}
+.cover h1 {
+  font: 340 clamp(40px, 4.5vw, 92px) / 1.02 var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.cover .hook {
+  margin: 20px 0 14px;
+  max-width: 34ch;
+  font: 420 clamp(19px, 1.5vw, 27px) / 1.45 var(--font-body);
+}
+.cover p {
+  font: 440 17px/1.5 var(--font-mono);
+}
+.cover.is-plain {
+  height: auto;
+  min-height: 0;
+  padding-top: 180px;
+  color: var(--color-paper);
+  background: none;
+}
+.on-cover .site-header:not(.is-open) {
+  color: #f3f1e4;
+  background: none;
+}
+
+/* All issues: each one is a wide picture that opens the same scene. */
+.issues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 4vw, 72px);
+}
+.issues a {
+  display: block;
+  text-decoration: none !important;
+}
+.issues .frame {
+  overflow: clip;
+  aspect-ratio: 4 / 3;
+  background: #12443a;
+}
+.issues img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 50%;
+  transition: transform 1.4s var(--ease-sweep);
+}
+.issues a:hover img {
+  transform: scale(1.045);
+}
+.issues h2 {
+  margin-top: 22px;
+  font-size: clamp(30px, 2.9vw, 56px);
+  text-wrap: balance;
+}
+.issues p {
+  margin-top: 12px;
+  max-width: 44ch;
+}
+.issues p + p {
+  font: 440 16px/1.5 var(--font-mono);
+}
+@media (max-width: 760px) {
+  .issues {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+@media (max-aspect-ratio: 82/100) {
+  .cover {
+    height: 94svh;
+    padding-bottom: 44px;
+  }
+  .cover img {
+    object-position: 50% 0;
+  }
+  .cover div {
+    width: auto;
+  }
+  .cover h1 {
+    font-size: min(9.4vw, 72px);
+  }
+}
+@media print {
+  .cover {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    color: #000;
+    background: none;
+  }
+  .cover img {
+    display: none;
+  }
+}

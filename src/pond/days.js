@@ -48,3 +48,13 @@ export function percent(day) {
 }
 // Where the menu goes to, in screens
 export const STOPS = { top: 0, riddle: 1.85, work: 3.75, quote: 7.55, run: 11.4, newsletter: 15.6, "day-29": 19.45, contact: 22.2 }
+
+// The first place on the page where a day is reached (for a click on the line)
+export function screenOf(day) {
+  for (let i = 0; i < KEYS.length - 1; i++) {
+    const [s0, d0] = KEYS[i]
+    const [s1, d1] = KEYS[i + 1]
+    if (d1 > d0 && day <= d1) return s0 + ((s1 - s0) * Math.max(0, day - d0)) / (d1 - d0)
+  }
+  return LAST
+}

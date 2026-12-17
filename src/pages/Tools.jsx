@@ -10,6 +10,6 @@ export default function Tools() {
   <div className="issue-index">{tools.map(tool => {const issue=issues.find(x=>x.id===tool.issue);return <article key={tool.name}>
    <h2><TransitionLink to={tool.path}>{tool.title}</TransitionLink></h2><p>{tool.description}</p>
    <div className="mt-6 flex flex-wrap gap-6 interface"><TransitionLink to={tool.path} className="morning-button">Open the tool →</TransitionLink>{issue && <TransitionLink to={`/newsletters/${issue.id}`}>Explained in Issue {issue.number}: {issue.title}</TransitionLink>}</div>
-  </article>})}</div><Footer inner />
+  </article>})}</div><Footer />
  </div>
 }

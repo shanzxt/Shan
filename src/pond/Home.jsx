@@ -4,7 +4,7 @@ import TransitionLink from "../components/chrome/TransitionLink"
 import { links } from "../data/links"
 import { prefersReducedMotion } from "../lib/env"
 import { getLenis } from "../lib/scroll"
-import { KEYS, LAST, STOPS, at, covered, percent } from "./days"
+import { KEYS, LAST, STOPS, at, covered, percent, screenOf } from "./days"
 import "./pond.css"
 
 // Every scene: where it shows (in screens of scroll) and its words.
@@ -60,7 +60,7 @@ export default function Home() {
       const text = `${d}|${cover}`
       if (text !== shown) {
         shown = text
-        dayEl.textContent = `Day ${d}`
+        dayEl.textContent = `Day ${d} of 30`
         pctEl.textContent = `${cover} covered`
       }
       fill.style.transform = `scaleX(${covered(day)})`
@@ -81,6 +81,12 @@ export default function Home() {
         go(stop)
       }
     }
+    const line = el.querySelector(".day")
+    const onLine = (e) => {
+      const r = line.getBoundingClientRect()
+      go(screenOf(1 + 29 * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))))
+    }
+    line.addEventListener("click", onLine)
     el.addEventListener("focusin", onFocus)
     addEventListener("pond:go", onGo)
 
@@ -129,6 +135,11 @@ export default function Home() {
     if (hash) dispatchEvent(new CustomEvent("pond:go", { detail: hash.slice(1), cancelable: true }))
   }, [hash])
 
+  const start = (e) => {
+    if (dispatchEvent(new CustomEvent("pond:go", { detail: "riddle", cancelable: true }))) return
+    e.preventDefault()
+  }
+
   return (
     <div ref={root} className="pond" style={{ "--screens": LAST + 1 }}>
       <div className="stage" aria-hidden="true">
@@ -141,9 +152,17 @@ export default function Home() {
           Somwanshi
         </h1>
         <p>I write a newsletter on personal finance and build the software behind it.</p>
+        <div className="row">
+          <a className="go" href="#riddle" onClick={start}>
+            Start Day 1
+          </a>
+          <TransitionLink className="go" to="/newsletters">
+            Read the newsletter
+          </TransitionLink>
+        </div>
       </Scene>
 
-      <Scene from={1.15} to={2.5} at={1.85} className="say">
+      <Scene from={1.15} to={2.5} at={1.85} className="say" id="riddle">
         <p>
           A lotus grows in a pond. It doubles in size every single day. <span>On Day 30, it covers the pond completely.</span>
         </p>
@@ -246,7 +265,7 @@ export default function Home() {
           <i />
           <em />
         </div>
-        <b>Day 1</b>
+        <b>Day 1 of 30</b>
         <span>{percent(1)} covered</span>
       </div>
     </div>
