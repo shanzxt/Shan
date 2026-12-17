@@ -2,7 +2,6 @@
 // TransitionLink's preloading — calling the same import twice returns the
 // same module, so hovering a link warms exactly the chunk the route uses.
 export const routeChunks = {
-  newsletter: () => import("../components/Newsletter"),
   portfolio: () => import("../components/PortfolioBuilder/PortfolioBuilder"),
   newslettersIndex: () => import("../pages/NewslettersIndex"),
   newsletterIssue: () => import("../pages/NewsletterIssue"),

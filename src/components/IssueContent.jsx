@@ -47,14 +47,12 @@ function ToolPanel({ name }) {
   if (!ToolComponent) return null
 
   return (
-    <ClipReveal duration={0.9} amount={0} className="relative my-14 print:hidden lg:-mx-24 xl:-mx-40">
-      <div className="panel graticule relative border-accent/40 px-4 pb-8 pt-4 sm:px-8">
-        {["left-2 top-2", "right-2 top-2", "bottom-2 left-2", "bottom-2 right-2"].map((pos) => (
-          <span key={pos} aria-hidden="true" className={`absolute ${pos} h-1.5 w-1.5 rounded-full bg-paper/20`} />
-        ))}
+    <ClipReveal duration={0.9} amount={0} className="relative my-14 print:hidden lg:-mx-12">
+      <div className="relative border-y border-line px-4 pb-8 pt-4 sm:px-8">
+        
         <div className="mb-8 flex items-center justify-between border-b border-line pb-3">
           <p className="readout flex items-center gap-2 text-accent">
-            <span className="led" aria-hidden="true" />
+            
             Try it yourself
           </p>
           <span className="readout text-paper/45">live · runs in your browser</span>
@@ -76,17 +74,14 @@ function ToolPanel({ name }) {
   )
 }
 
-const bodyText = "font-body text-[18px] leading-[1.8] text-paper/85 sm:text-[19px]"
+const bodyText = "font-body text-[20px] leading-[1.65] text-paper"
 
-function Block({ block, onOpenImage, sectionIndex, figureIndex, isFirstParagraph }) {
+function Block({ block, onOpenImage, figureIndex, isFirstParagraph }) {
   switch (block.type) {
     case "h2":
       return (
         <h2 id={headingId(block.text)} className="mt-16 scroll-mt-28 first:mt-0">
-          <span className="readout flex items-center gap-3 text-accent">
-            §{String(sectionIndex).padStart(2, "0")}
-            <span className="h-px w-10 bg-accent/50" aria-hidden="true" />
-          </span>
+          
           <span className="mt-3 block font-display text-3xl font-[800] uppercase leading-[0.95] tracking-tight text-paper [font-stretch:80%] sm:text-[2.6rem]">
             {block.text}
           </span>
@@ -94,7 +89,7 @@ function Block({ block, onOpenImage, sectionIndex, figureIndex, isFirstParagraph
       )
     case "quote":
       return (
-        <blockquote className="relative my-12 border-l-2 border-accent py-2 pl-6 sm:pl-8 lg:-mr-16">
+        <blockquote className="relative my-12 border-l-2 border-accent py-2 pl-6 sm:pl-8 ">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute -left-2 -top-10 font-display text-[7rem] font-[900] leading-none text-accent/20"
@@ -159,7 +154,7 @@ function Block({ block, onOpenImage, sectionIndex, figureIndex, isFirstParagraph
         <p
           className={`mt-6 first:mt-0 ${bodyText} ${
             isFirstParagraph
-              ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-[4.6rem] first-letter:font-[900] first-letter:leading-[0.8] first-letter:text-accent"
+              ? ""
               : ""
           }`}
         >
@@ -170,13 +165,11 @@ function Block({ block, onOpenImage, sectionIndex, figureIndex, isFirstParagraph
 }
 
 export function IssueBody({ content, onOpenImage }) {
-  let section = 0
   let figure = 0
   let seenParagraph = false
   return (
     <>
       {content?.map((block, i) => {
-        if (block.type === "h2") section += 1
         if (block.type === "image") figure += 1
         const isFirstParagraph = block.type === "p" && !seenParagraph
         if (block.type === "p") seenParagraph = true
@@ -185,7 +178,6 @@ export function IssueBody({ content, onOpenImage }) {
             key={i}
             block={block}
             onOpenImage={onOpenImage}
-            sectionIndex={section}
             figureIndex={figure}
             isFirstParagraph={isFirstParagraph}
           />
@@ -215,7 +207,7 @@ export function Lightbox({ image, onClose }) {
           animate={{ opacity: 1 }}
           exit={reduceMotion ? undefined : { opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="graticule fixed inset-0 z-[60] flex items-center justify-center bg-bg/95 p-4 backdrop-blur-sm print:hidden sm:p-12"
+          className="morning fixed inset-0 z-[60] flex items-center justify-center bg-bg/95 p-4 backdrop-blur-sm print:hidden sm:p-12"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) onClose()
           }}
@@ -234,8 +226,8 @@ export function Lightbox({ image, onClose }) {
             <X size={18} />
           </button>
           <motion.img
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.96, clipPath: "inset(0 0 100% 0)" }}
-            animate={{ opacity: 1, scale: 1, clipPath: "inset(0 0 0% 0)" }}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.45, ease: EASE_OUT }}
             src={image.src}

@@ -1,16 +1,16 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import HoverDetail from "./HoverDetail";
 
 // Literal hex because SVG fill interpolation happens in JS, not CSS. ACCENT
 // matches --color-accent. TEAL deliberately stays the original dark teal
 // (#4e7c7a) rather than the brighter site token: the caption below
 // describes the low end as "dark teal", and the scale must match it.
-const TEAL = [0x4e, 0x7c, 0x7a];
-const ACCENT = [0xff, 0xb0, 0x00];
+const TEAL = [0x2c, 0x6e, 0x62];
+const ACCENT = [0xf4, 0xae, 0x45];
 
 // Above this many funds, in-cell numbers start overlapping/becoming
 // illegible (n^2 cells shrinking fast) — fall back to color-only.
-const MAX_FUNDS_FOR_CELL_TEXT = 10;
+
 
 function lerp(a, b, t) {
   return Math.round(a + (b - a) * t);
@@ -28,7 +28,11 @@ function rgbStr(c) {
 // text on top of it, so the printed correlation number stays readable
 // against every color the scale produces.
 function luminance([r, g, b]) {
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const channel = (value) => {
+    const c = value / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 }
 
 // Direct hue blend from teal (low end of the current range) to amber (high
@@ -52,7 +56,7 @@ function colorForCorrelation(r, domainMin, domainMax) {
 }
 
 const CELL = 100;
-const LABEL_SPACE = 26;
+const LABEL_SPACE = 56;
 
 function Legend({ min, max }) {
   return (
@@ -79,6 +83,16 @@ function Legend({ min, max }) {
 
 export default function CorrelationHeatmap({ fundIds, fundsById, corr }) {
   const [hovered, setHovered] = useState(null);
+  const svgRef = useRef(null);
+  const [width, setWidth] = useState(0);
+  const hasPairs = fundIds.length >= 2;
+  useEffect(() => {
+    const node = svgRef.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasPairs]);
 
   // Off-diagonal pairs only — a fund's correlation with itself is always
   // exactly 1 and would otherwise pin the amber end of the scale at 1
@@ -133,7 +147,9 @@ export default function CorrelationHeatmap({ fundIds, fundsById, corr }) {
 
   const n = fundIds.length;
   const size = LABEL_SPACE + n * CELL;
-  const showCellText = n <= MAX_FUNDS_FOR_CELL_TEXT;
+  const fontSize = width ? (15 * size) / width : 0;
+  const showCellText = width > 0 && width * CELL / size >= 44;
+  const showAxisText = width > 0 && width * CELL / size >= 23;
 
   // A single pointer-position handler on the <svg> (mapping coordinates to
   // a cell) instead of onMouseEnter/onMouseLeave per <rect> — with ~n^2
@@ -158,12 +174,12 @@ export default function CorrelationHeatmap({ fundIds, fundsById, corr }) {
       {caption}
       <div className="relative">
         <svg
+          ref={svgRef}
           viewBox={`0 0 ${size} ${size}`}
-          className="w-full"
-          style={{ maxHeight: 420 }}
+          className="w-full max-w-[420px] mx-auto"
           onMouseMove={(e) => setHovered(cellFromEvent(e))}
           onMouseLeave={() => setHovered(null)}
-          onTouchStart={(e) => setHovered(cellFromEvent(e.touches[0]))}
+          onPointerDown={(e) => setHovered(cellFromEvent(e))}
         >
           {fundIds.map((fidA, i) =>
             fundIds.map((fidB, j) => {
@@ -172,21 +188,27 @@ export default function CorrelationHeatmap({ fundIds, fundsById, corr }) {
               const y = LABEL_SPACE + i * CELL;
               const isHovered = hovered && hovered.i === i && hovered.j === j;
               const rgb = colorForCorrelation(value, domainMin, domainMax);
-              const textColor = luminance(rgb) > 140 ? "var(--color-bg)" : "var(--color-paper)";
+              const lum = luminance(rgb);
+              const darkContrast = (lum + 0.05) / (luminance([12,31,27]) + 0.05);
+              const lightContrast = (luminance([248,249,244]) + 0.05) / (lum + 0.05);
+              const textColor = darkContrast >= lightContrast ? "var(--color-ink)" : "var(--color-panel)";
               return (
                 <g key={`${fidA}-${fidB}`}>
                   {/* cells ripple in along the diagonal as funds are added
                       (CSS animation; instant under reduced motion) */}
                   <rect
-                    className="heat-cell"
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${fundsById.get(fidA)?.name} vs ${fundsById.get(fidB)?.name}: ${value.toFixed(3)}`}
+                    onFocus={() => setHovered({i,j,fidA,fidB,value})}
                     x={x}
                     y={y}
                     width={CELL}
                     height={CELL}
                     fill={rgbStr(rgb)}
-                    stroke="var(--color-bg)"
+                    stroke={isHovered ? "var(--color-ink)" : "var(--color-bg)"}
                     strokeWidth={2}
-                    opacity={isHovered ? 1 : 0.92}
+                    opacity={1}
                     style={{ cursor: "pointer", animationDelay: `${Math.min((i + j) * 18, 900)}ms` }}
                   />
                   {showCellText && (
@@ -195,10 +217,10 @@ export default function CorrelationHeatmap({ fundIds, fundsById, corr }) {
                       y={y + CELL / 2}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fontSize={18}
+                      fontSize={fontSize}
                       style={{ fontFamily: "var(--font-mono)" }}
                       fill={textColor}
-                      opacity={0.85}
+                      opacity={1}
                       pointerEvents="none"
                     >
                       {value.toFixed(2)}
@@ -208,31 +230,31 @@ export default function CorrelationHeatmap({ fundIds, fundsById, corr }) {
               );
             })
           )}
-          {fundIds.map((fid, i) => (
+          {showAxisText && fundIds.map((fid, i) => (
             <text
               key={`row-${fid}`}
               x={LABEL_SPACE - 4}
               y={LABEL_SPACE + i * CELL + CELL / 2}
               textAnchor="end"
               dominantBaseline="middle"
-              fontSize={9}
+              fontSize={fontSize}
               style={{ fontFamily: "var(--font-mono)" }}
               fill="var(--color-paper)"
-              opacity={0.4}
+              opacity={1}
             >
               {i + 1}
             </text>
           ))}
-          {fundIds.map((fid, j) => (
+          {showAxisText && fundIds.map((fid, j) => (
             <text
               key={`col-${fid}`}
               x={LABEL_SPACE + j * CELL + CELL / 2}
               y={LABEL_SPACE - 8}
               textAnchor="middle"
-              fontSize={9}
+              fontSize={fontSize}
               style={{ fontFamily: "var(--font-mono)" }}
               fill="var(--color-paper)"
-              opacity={0.4}
+              opacity={1}
             >
               {j + 1}
             </text>

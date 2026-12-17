@@ -16,6 +16,7 @@ import FundList from "./FundList";
 import CorrelationHeatmap from "./CorrelationHeatmap";
 import StatsPanel from "./StatsPanel";
 import DiversificationScene from "./DiversificationScene";
+import PondResult from "./PondResult";
 
 const UNIVERSE_FUND_IDS = fundsData.funds
   .map((f) => f.id)
@@ -176,8 +177,8 @@ export default function FundPickerTool() {
   }, [stats]);
 
   return (
-    <div className="w-full max-w-5xl flex flex-col gap-10">
-      <div className="flex flex-col items-center gap-3 text-center">
+    <div className="w-full flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
         <span className="readout text-teal">
           now with real funds
         </span>
@@ -190,12 +191,12 @@ export default function FundPickerTool() {
         </p>
       </div>
 
-      <p className="max-w-md text-center text-[13px] text-teal">
+      <p className="max-w-xl text-[13px] text-teal">
         Try it: start all-equity, then add one low-correlation fund and watch
         what happens to the number on the right.
       </p>
 
-      <div className="flex flex-wrap justify-center gap-3 font-mono text-sm">
+      <div className="flex flex-wrap gap-3 font-mono text-sm">
         {[ALL_EQUITY_PRESET, EQUITY_PLUS_DEBT_PRESET].map((preset) => {
           const on = highlightPreset === preset.label;
           return (
@@ -233,7 +234,7 @@ export default function FundPickerTool() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="portfolio-grid">
         <FundList
           funds={fundsData.funds.filter((f) => !EXCLUDED_FUND_IDS.includes(f.id))}
           weights={weights}
@@ -251,6 +252,7 @@ export default function FundPickerTool() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: EASE_OUT }}
               >
+                <PondResult stats={stats} />
                 <StatsPanel
                   stats={stats}
                   highlightPreset={highlightPreset}
@@ -277,7 +279,7 @@ export default function FundPickerTool() {
             corr={UNIVERSE_CORR}
           />
 
-          <DiversificationScene stats={stats} fundsById={FUNDS_BY_ID} />
+          {stats?.n_funds_selected >= 2 && <details className="intro-lesson"><summary>Factor loadings</summary><DiversificationScene stats={stats} fundsById={FUNDS_BY_ID} /></details>}
         </div>
       </div>
     </div>

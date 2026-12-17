@@ -70,7 +70,7 @@ export function startPond({ canvas, calm, screens, onFrame }) {
    n=n2(p*7.-t*.25)-n2(p*7.+vec2(.3,0.)-t*.25);m=n2(p*7.-t*.25)-n2(p*7.+vec2(0.,.3)-t*.25);g+=vec2(n,m)*.030*(1.-far);
    for(int i=0;i<10;i++){float a=uTime-uRip[i].z;if(a>0.&&a<5.){vec2 d=p-uRip[i].xy;float r=length(d),w=r-a*.62;g+=d/max(r,.02)*sin(w*30.)*exp(-w*w*26.)*exp(-a*.95)*.20*min(1.,a*4.);}}
    return normalize(vec3(-g.x,1.,-g.y));}`
-  const water = add(new THREE.CircleGeometry(R * 1.14, 96).rotateX(-Math.PI / 2), {
+  add(new THREE.CircleGeometry(R * 1.14, 96).rotateX(-Math.PI / 2), {
     side: THREE.DoubleSide,
     vertexShader: "varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}",
     fragmentShader: `varying vec3 vW;uniform float uN;${WAVE}${EDGE}

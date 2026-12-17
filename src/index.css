@@ -327,3 +327,73 @@ html.crt #root {
 .group:hover .pixel-cell {
   animation: pixel-ripple 0.9s var(--ease-sweep) both;
 }
+/* Morning-after pages. Keep the shared home components independent. */
+body:has(.morning){background-image:none}
+body:has(.morning) [aria-hidden="true"].fixed.pointer-events-none{display:none!important}
+html.probe-on:has(.morning),html.probe-on:has(.morning) *{cursor:auto!important}
+html.crt:has(.morning) body::after{display:none}
+html.crt:has(.morning) #root{text-shadow:none}
+.morning{color:var(--color-paper);font-family:var(--font-body);font-size:20px;font-optical-sizing:auto}
+.morning-shell{width:min(100%,1280px);margin-inline:auto;padding:clamp(100px,12vw,152px) clamp(20px,4.5vw,64px) 48px}
+.morning .interface,.morning button,.morning input,.morning summary{font-family:var(--font-mono);font-size:15px}
+.morning .readout{font-size:15px;text-transform:none;letter-spacing:0;font-variation-settings:normal}
+.morning :is(h1,h2,h3){font-family:var(--font-display);font-weight:400!important;font-optical-sizing:auto;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.1!important;font-stretch:normal!important}
+.morning-heading{max-width:840px;margin-bottom:clamp(40px,7vw,88px)}
+.morning-heading>a{font-family:var(--font-mono);font-size:15px}
+.morning-heading h1{font-size:clamp(48px,7vw,104px);margin:28px 0 20px;max-width:17ch;overflow-wrap:break-word}
+.morning-heading p{max-width:62ch;margin-top:16px}
+.morning a:hover{text-decoration:underline;text-underline-offset:4px}
+.morning-button{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:var(--color-sun);color:var(--color-ink)}
+.morning-footer{margin-top:100px;border-top:1px solid var(--color-line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.morning-footer nav{display:flex;gap:20px;flex-wrap:wrap}
+.issue-index{max-width:940px}
+.issue-index article{padding:32px 0 44px;border-top:1px solid var(--color-line)}
+.issue-index h2{font-size:clamp(32px,4.8vw,58px);margin:14px 0}
+.issue-index article>p:last-child{max-width:66ch}
+.reading-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.issue-article{min-width:0;width:100%;max-width:700px;justify-self:center;font-size:20px}
+.issue-article :is(p,li,blockquote){line-height:1.65}
+.issue-article h2{font-size:clamp(30px,4vw,44px)}
+.issue-article h2>span{font-weight:400;text-transform:none;font-stretch:normal;line-height:1.15}
+.issue-article .copy{max-width:66ch}
+.issue-article figure{max-width:calc(100% + 96px)}
+.issue-hook{font-size:clamp(22px,3vw,30px);font-style:italic}
+.reading-rail,.progress-rail{display:none}
+.reading-progress{position:sticky;top:112px;width:90px;text-align:center}
+.reading-progress span{display:block;margin-top:10px}
+@media(min-width:1280px){.reading-grid{grid-template-columns:190px minmax(0,700px) 90px;justify-content:space-between;gap:42px}.reading-rail,.progress-rail{display:block}}
+@media(max-width:1279px){.issue-article figure{margin-inline:0}}
+.morning .panel{background:transparent;border:0;box-shadow:none}
+.morning .graticule{background-image:none}
+.morning .glow{ text-shadow:none }
+.morning .led,.morning .text-outline{display:none}
+.morning .text-xs,.morning .text-sm,.morning [class*="text-[1"],.morning .readout{font-size:max(15px,1em)}
+.morning .font-mono{font-variant-numeric:tabular-nums}
+.morning [class*="text-paper/"]{color:var(--color-paper)}
+.morning [class*="text-accent/"]{color:var(--color-accent)}
+.morning [class*="text-teal/"]{color:var(--color-teal)}
+.morning [class*="text-ink/"]{color:var(--color-ink)}
+.morning .bg-accent.text-ink{background:var(--color-sun)}
+.morning .bg-accent\/10{background:var(--color-panel)}
+.morning button:not([disabled]){cursor:pointer}
+.morning input:focus-visible,.morning button:focus-visible,.morning summary:focus-visible,.morning a:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;animation:none}
+.portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+@media(min-width:960px){.portfolio-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}}
+.portfolio-grid>*{min-width:0}
+.pond-result{margin:0 0 24px;border-bottom:1px solid var(--color-line);padding-bottom:20px;text-align:center}
+.pond-result svg{display:block;width:100%;max-width:520px;margin:auto}
+.intro-lesson{border-block:1px solid var(--color-line);padding:16px 0}
+.intro-lesson summary{cursor:pointer}
+.palette.panel{background:var(--color-panel);border:1px solid var(--color-line)}
+.morning .heat-cell{animation:none}
+.morning svg [tabindex]:focus{outline:2px solid var(--color-ink)}
+.morning .text-paper\/55{color:var(--color-paper)}
+.morning .shadow-lg{box-shadow:none}
+@media(prefers-reduced-motion:reduce){.morning *{scroll-behavior:auto!important}}
+
+/* Inner routes use a short crossfade rather than the old channel wipe. */
+:root:has(.morning)::view-transition-old(root){animation:morning-fade-out .2s ease both}
+:root:has(.morning)::view-transition-new(root){animation:morning-fade-in .25s ease both}
+@keyframes morning-fade-out{to{opacity:0}}
+@keyframes morning-fade-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){:root:has(.morning)::view-transition-old(root),:root:has(.morning)::view-transition-new(root){animation:none!important}}

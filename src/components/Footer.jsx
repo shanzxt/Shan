@@ -34,7 +34,7 @@ function RowSweep() {
 // (Lissajous figure you play with the probe) behind the sign-off, contact
 // rows that flood amber on hover, and the real email address running as
 // an amber tape band — a single static line under reduced motion.
-export default function Footer() {
+function HomeFooter() {
   const reduceMotion = useReducedMotion()
   const ratioRef = useRef(null)
 
@@ -136,4 +136,8 @@ export default function Footer() {
       </div>
     </footer>
   )
+}
+
+export default function Footer({inner=false}) {
+ return inner ? <footer className="morning-footer interface"><TransitionLink to="/">Shantanu Somwanshi</TransitionLink><nav aria-label="Footer"><TransitionLink to="/newsletters">Newsletter</TransitionLink><TransitionLink to="/tools">Tools</TransitionLink><a href={siteLinks.email}>Email</a></nav></footer> : <HomeFooter />
 }

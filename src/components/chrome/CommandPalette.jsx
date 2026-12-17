@@ -5,8 +5,6 @@ import { issuesByDate } from "../../data/newsletter"
 import { links } from "../../data/links"
 import { EASE_OUT } from "../../lib/motion"
 import { lockScroll } from "../../lib/scroll"
-import { getSetting, toggleSetting } from "../../lib/settings"
-import { sfx } from "../../lib/sfx"
 import { transitionTo } from "../../lib/transition"
 
 // Terminal-style command palette ("/" or Cmd/Ctrl+K). A combobox over a
@@ -19,10 +17,6 @@ function buildCommands(navigate, close, notify) {
   const open = (href) => () => {
     close()
     window.open(href, "_blank", "noopener")
-  }
-  const toggle = (name, label) => () => {
-    toggleSetting(name)
-    notify(`${label} · ${getSetting(name) ? "on" : "off"}`)
   }
 
   return [
@@ -54,9 +48,6 @@ function buildCommands(navigate, close, notify) {
     },
     { group: "do", label: "Open the newsletter on Substack", hint: "external", run: open(links.newsletter) },
     { group: "do", label: "Open GitHub", hint: "external", run: open(links.github) },
-    { group: "set", label: "Toggle sound", hint: "sound", run: toggle("sound", "Sound") },
-    { group: "set", label: "Toggle probe cursor", hint: "cursor", run: toggle("probe", "Probe cursor") },
-    { group: "set", label: "Toggle CRT mode", hint: "↑↑↓↓←→←→BA", run: toggle("crt", "CRT mode") },
   ]
 }
 
@@ -101,11 +92,9 @@ export default function CommandPalette({ onClose }) {
       onClose()
     } else if (e.key === "ArrowDown") {
       e.preventDefault()
-      sfx("tick")
       setActive((activeIndex + 1) % Math.max(results.length, 1))
     } else if (e.key === "ArrowUp") {
       e.preventDefault()
-      sfx("tick")
       setActive((activeIndex - 1 + results.length) % Math.max(results.length, 1))
     } else if (e.key === "Enter") {
       e.preventDefault()
@@ -130,12 +119,12 @@ export default function CommandPalette({ onClose }) {
         initial={reduceMotion ? false : { opacity: 0, y: -12, scaleY: 0.96 }}
         animate={{ opacity: 1, y: 0, scaleY: 1 }}
         transition={{ duration: 0.28, ease: EASE_OUT }}
-        className="panel w-full max-w-[640px] origin-top"
+        className="morning palette panel w-full max-w-[640px] origin-top"
       >
         <div className="flex items-center justify-between border-b hr-line px-4 py-2.5">
           <span className="readout flex items-center gap-2 text-paper/60">
-            <span className="led" aria-hidden="true" />
-            Signal / Noise · command
+            
+            Search
           </span>
           <span className="readout text-paper/50">esc</span>
         </div>
@@ -163,7 +152,7 @@ export default function CommandPalette({ onClose }) {
           />
         </div>
         <ul id="palette-list" ref={listRef} role="listbox" data-lenis-prevent className="max-h-[52vh] overflow-y-auto py-2">
-          {results.length === 0 && <li className="readout px-4 py-6 text-paper/50">No signal on that frequency.</li>}
+          {results.length === 0 && <li className="readout px-4 py-6 text-paper/50">No results.</li>}
           {results.map((c, i) => (
             <li
               key={c.label}
@@ -173,7 +162,7 @@ export default function CommandPalette({ onClose }) {
               aria-selected={i === activeIndex}
               onMouseMove={() => i !== activeIndex && setActive(i)}
               onClick={() => c.run()}
-              className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${i === activeIndex ? "bg-accent text-ink" : "text-paper/85"}`}
+              className={`flex cursor-pointer items-center gap-3 px-4 py-2.5 ${i === activeIndex ? "bg-sun text-ink" : "text-paper/85"}`}
             >
               <span className={`readout w-7 ${i === activeIndex ? "text-ink/70" : "text-accent/70"}`}>{c.group}</span>
               <span className="min-w-0 flex-1 truncate font-mono text-[13px]">{c.label}</span>

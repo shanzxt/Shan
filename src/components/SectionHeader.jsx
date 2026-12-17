@@ -3,11 +3,11 @@ import { EASE_OUT } from "../lib/motion"
 
 // Channel strip that opens every home section: channel tag, a hairline
 // that draws itself across, and the section's own label on the right.
-export default function SectionHeader({ channel, label, className = "" }) {
+export default function SectionHeader({ label, className = "" }) {
   const reduceMotion = useReducedMotion()
   return (
     <div className={`flex items-center gap-4 ${className}`}>
-      <span className="readout shrink-0 text-accent">{channel}</span>
+
       <motion.span
         aria-hidden="true"
         className="h-px flex-1 origin-left bg-line"

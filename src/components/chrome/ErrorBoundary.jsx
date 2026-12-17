@@ -19,13 +19,13 @@ export default class ErrorBoundary extends Component {
     if (!this.state.error) return this.props.children
 
     return (
-      <div role="alert" className="flex min-h-screen flex-col justify-center px-5 pb-24 pt-28 sm:px-8 lg:px-12">
+      <div role="alert" className="morning flex min-h-screen flex-col justify-center px-5 pb-24 pt-28 sm:px-8 lg:px-12">
         <p className="readout flex items-center gap-2 text-alarm">
-          <span className="led" style={{ background: "var(--color-alarm)", boxShadow: "0 0 8px var(--color-alarm)" }} aria-hidden="true" />
+          
           error
         </p>
         <h1 className="mt-4 max-w-3xl font-display text-5xl font-[850] uppercase leading-[0.9] tracking-tight text-paper [font-stretch:80%] sm:text-7xl">
-          Signal dropped.
+          This page could not load.
         </h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-paper/75">
           Something on this page failed to load. A reload usually fixes it.
@@ -34,7 +34,7 @@ export default class ErrorBoundary extends Component {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="group inline-flex h-11 items-center gap-2 bg-accent px-5 font-medium text-ink transition-colors hover:bg-paper"
+            className="group inline-flex h-11 items-center gap-2 bg-sun px-5 font-medium text-ink transition-colors hover:bg-panel"
           >
             <RotateCcw size={14} className="transition-transform group-hover:-rotate-45" />
             reload
