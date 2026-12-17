@@ -3,7 +3,8 @@
 Live at <https://www.shantests.in>. A personal finance / investing newsletter,
 its issues, and interactive tools built on the same data.
 
-Vite + React 19 + Tailwind CSS v4 + Framer Motion + Recharts + lucide-react.
+Vite + React 19 + Tailwind CSS v4 + Three.js + Recharts + Lenis. The home page is
+a 3D pond where scroll is time, from Day 1 to Day 30 (see `DESIGN.md`).
 No backend, no CMS. Every route is prerendered to static HTML at build time
 and deployed on Vercel.
 
@@ -34,7 +35,7 @@ No environment variables are needed.
 
 ## Routes
 
-- `/` — landing page
+- `/` — the pond (`src/pond/`)
 - `/newsletters` — all issues; `/newsletters/<id>` — one issue (table of contents, share, print styles, prev/next)
 - `/tools` — interactive tools hub; `/portfolio` — fund picker / correlation heatmap
 - anything else — 404 page

@@ -10,10 +10,7 @@ import {
   YAxis,
 } from "recharts"
 
-// Recharts lives in this chunk only (lazy-loaded by NewsletterIssue and
-// IssueCard). Charts are drawn as phosphor traces on a graticule and only
-// mount once scrolled into view, so the lines draw themselves where the
-// reader can see them.
+// Recharts is loaded only when needed; draw the chart when it enters view.
 
 export function toChartData(chart) {
   return chart.years.map((year, i) => {
@@ -23,7 +20,8 @@ export function toChartData(chart) {
   })
 }
 
-const tick = { fill: "rgba(235,231,220,0.62)", fontSize: 10, fontFamily: "var(--font-mono)" }
+const colors = ["var(--color-accent)", "var(--color-teal)", "var(--color-paper)"]
+const tick = { fill: "var(--color-paper)", fontSize: 15, fontFamily: "var(--font-mono)" }
 
 function ScopeTooltip({ active, payload, label, series }) {
   if (!active || !payload?.length) return null
@@ -47,13 +45,13 @@ export function SignalChart({ chart }) {
   const data = toChartData(chart)
 
   return (
-    <div ref={ref} data-cursor="probe" className="h-full w-full">
+    <div ref={ref} className="h-full w-full">
       {(inView || reduceMotion) && (
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 10, bottom: 0, left: 0 }}>
-            <CartesianGrid stroke="rgba(255,176,0,0.08)" />
+            <CartesianGrid stroke="var(--color-line)" />
             <XAxis dataKey="year" tick={tick} axisLine={{ stroke: "var(--color-line)" }} tickLine={false} />
-            <YAxis tick={tick} axisLine={false} tickLine={false} width={52} tickFormatter={(v) => `₹${v}L`} />
+            <YAxis tick={tick} axisLine={false} tickLine={false} width={64} tickFormatter={(v) => `₹${v}L`} />
             <Tooltip
               content={<ScopeTooltip series={chart.series} />}
               cursor={{ stroke: "var(--color-teal)", strokeDasharray: "3 3" }}
@@ -64,15 +62,15 @@ export function SignalChart({ chart }) {
                 type="monotone"
                 dataKey={s.key}
                 name={s.label}
-                stroke={s.color}
+                stroke={colors[i % colors.length]}
+                strokeDasharray={i === 2 ? "5 4" : undefined}
                 strokeWidth={2.25}
                 dot={false}
                 activeDot={{ r: 4, stroke: "var(--color-bg)", strokeWidth: 2 }}
                 isAnimationActive={!reduceMotion}
-                animationDuration={1700}
-                animationBegin={i * 220}
+                animationDuration={400}
+                animationBegin={0}
                 animationEasing="ease-out"
-                style={{ filter: `drop-shadow(0 0 5px ${s.color})` }}
               />
             ))}
           </LineChart>
@@ -85,9 +83,9 @@ export function SignalChart({ chart }) {
 export function ChartLegend({ chart, className = "" }) {
   return (
     <div className={`flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[11px] ${className}`}>
-      {chart.series.map((s) => (
+      {chart.series.map((s,i) => (
         <div key={s.key} className="flex items-center gap-2 text-paper/70">
-          <span className="inline-block h-0.5 w-4" style={{ background: s.color, boxShadow: `0 0 6px ${s.color}` }} />
+          <span className="inline-block h-0.5 w-4" style={{ borderTop: `2px ${i === 2 ? "dashed" : "solid"} ${colors[i % colors.length]}` }} />
           {s.label} — {s.multiple}
         </div>
       ))}
@@ -102,10 +100,10 @@ export default function IssueChart({ issue }) {
   if (!issue.chart) return null
 
   return (
-    <figure className="my-10">
-      <div className="panel graticule relative h-64 p-3 sm:h-80 sm:p-4">
+    <figure className="my-10 lg:-mx-12">
+      <div className="relative h-64 p-3 sm:h-80 sm:p-4">
         <span className="readout absolute right-3 top-2 text-paper/45" aria-hidden="true">
-          scope · ₹ lakh / year
+          ₹ lakh / year
         </span>
         <SignalChart chart={issue.chart} />
       </div>

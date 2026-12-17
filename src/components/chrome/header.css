@@ -1,0 +1,106 @@
+.site-header {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+  padding: 0 clamp(24px, 5vw, 96px);
+  background: var(--color-bg);
+  font:
+    480 17px/1 var(--font-mono);
+}
+.site-header.is-home {
+  background: none;
+  color: #f3f1e4;
+  transition: color 0.8s;
+}
+.pond-sun .site-header.is-home:not(.is-open) {
+  color: #14261f;
+}
+.site-header .brand {
+  font:
+    420 22px/44px var(--font-display);
+  letter-spacing: -0.015em;
+  transition: opacity 0.5s;
+}
+.pond-top .is-home:not(.is-open) .brand {
+  opacity: 0;
+  pointer-events: none;
+}
+.site-header nav {
+  display: flex;
+  gap: clamp(20px, 2.6vw, 44px);
+}
+.site-header nav a {
+  position: relative;
+  line-height: 44px;
+}
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: var(--color-sun);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-sweep);
+}
+.site-header nav a:hover::after,
+.site-header nav a[aria-current]::after {
+  transform: none;
+}
+.site-header button {
+  display: none;
+  min-width: 44px;
+  height: 44px;
+}
+@media (max-width: 640px) {
+  .site-header {
+    height: 64px;
+  }
+  .site-header button {
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+  .site-header .brand {
+    position: relative;
+    z-index: 1;
+  }
+  .site-header nav {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 64px 24px;
+    background: var(--color-bg);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+  .site-header.is-home nav {
+    background: #0a2023;
+  }
+  .site-header.is-open nav {
+    visibility: visible;
+    opacity: 1;
+  }
+  .site-header nav a {
+    align-self: flex-start;
+    font:
+      360 44px/64px var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+@media print {
+  .site-header {
+    display: none;
+  }
+}

@@ -4,14 +4,7 @@ import { X, Search } from "lucide-react";
 import WeightSlider from "./WeightSlider";
 import { EASE_OUT } from "../../lib/motion";
 
-const CATEGORY_COLORS = [
-  "var(--color-accent)",
-  "#e0934a",
-  "#c9ab6b",
-  "#a89a7f",
-  "#8fa08f",
-  "var(--color-teal)",
-];
+const CATEGORY_COLORS = ["var(--color-teal)"];
 
 export default function FundList({ funds, weights, onAdd, onRemove, onWeightChange }) {
   const [query, setQuery] = useState("");
@@ -42,12 +35,12 @@ export default function FundList({ funds, weights, onAdd, onRemove, onWeightChan
   return (
     <div className="flex flex-col gap-5">
       <p className="text-[13px] text-paper/60">
-        Pick a few funds below, or tap a preset. Every number on the right
+        Pick a few funds below, or tap a preset. Every number
         updates as you go.
       </p>
 
       {selectedFunds.length > 0 && (
-        <div className="flex flex-col gap-2 panel p-4">
+        <div className="flex flex-col gap-2 border-b border-line pb-4">
           <span className="readout text-teal">
             selected ({selectedFunds.length})
           </span>
@@ -67,7 +60,7 @@ export default function FundList({ funds, weights, onAdd, onRemove, onWeightChan
                 className="flex flex-col gap-1.5 overflow-hidden py-1.5"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="truncate text-sm text-paper/85" title={f.name}>
+                  <span className="text-sm text-paper/85" title={f.name}>
                     {f.name}
                   </span>
                   <button
@@ -81,6 +74,7 @@ export default function FundList({ funds, weights, onAdd, onRemove, onWeightChan
                 </div>
                 <WeightSlider
                   fundId={f.id}
+                  fundName={f.name}
                   value={weights.get(f.id)}
                   allWeights={weights}
                   onChange={onWeightChange}
@@ -99,6 +93,7 @@ export default function FundList({ funds, weights, onAdd, onRemove, onWeightChan
         />
         <input
           type="text"
+          aria-label="Search by fund name or category"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by fund name or category…"
@@ -125,12 +120,13 @@ export default function FundList({ funds, weights, onAdd, onRemove, onWeightChan
                     <button
                       key={f.id}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => (isSelected ? onRemove(f.id) : onAdd(f.id))}
                       className={`flex w-full items-center justify-between gap-3 border-t hr-line px-3 py-2 text-left text-sm transition-colors ${
                         isSelected ? "bg-accent/10 text-accent" : "text-paper/70 hover:bg-paper/5"
                       }`}
                     >
-                      <span className="truncate">{f.name}</span>
+                      <span className="min-w-0">{f.name}</span>
                       {isSelected && <span className="shrink-0 text-xs">✓</span>}
                     </button>
                   );

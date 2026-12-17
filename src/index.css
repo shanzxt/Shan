@@ -1,34 +1,39 @@
 @import "tailwindcss";
 
-/* SIGNAL / NOISE — see DESIGN.md. Every colour, face and easing the site
-   uses is defined here; components never hardcode them. */
-@theme {
-  --color-bg: #07090a;
-  --color-panel: #0e1213;
-  --color-ink: #050606;
-  --color-paper: #ebe7dc;
-  --color-accent: #ffb000;
-  --color-teal: #5ad1c1;
-  --color-alarm: #ff5b3a;
-  --color-line: rgba(235, 231, 220, 0.11);
-  --color-grid: rgba(255, 176, 0, 0.07);
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/schibsted-grotesk";
 
-  --font-display: "Anybody", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Newsreader", Georgia, serif;
-  --font-mono: "Martian Mono", ui-monospace, monospace;
-  --font-mono--font-variation-settings: "wdth" 87.5;
+/* THE POND, see DESIGN.md. The home page runs from night (Day 1) to
+   sunrise (Day 30). Every other page is the morning after: mist paper,
+   deep green ink, one sun colour. */
+@theme {
+  --color-bg: #eef0e8;
+  --color-panel: #f8f9f4;
+  --color-ink: #0c1f1b;      /* text on the sun colour */
+  --color-paper: #12261f;    /* main text colour (old name kept) */
+  --color-accent: #8a4b00;   /* sun colour, dark enough for text and thin lines */
+  --color-sun: #f4ae45;      /* sun colour for fills, never for text on mist */
+  --color-teal: #2c6e62;     /* leaf green, second data colour */
+  --color-alarm: #a8321a;
+  --color-line: rgba(18, 38, 31, 0.16);
+  --color-grid: rgba(18, 38, 31, 0.07);
+
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --font-body: "Newsreader Variable", Georgia, serif;
+  --font-mono: "Schibsted Grotesk Variable", system-ui, sans-serif; /* interface text (old name kept) */
 
   --ease-sweep: cubic-bezier(0.16, 0.9, 0.2, 1);
-  --ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-settle: cubic-bezier(0.3, 1.2, 0.5, 1);
   --ease-switch: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --shadow-phosphor: 0 0 24px -4px rgba(255, 176, 0, 0.45);
-  --shadow-panel: inset 0 1px 0 rgba(235, 231, 220, 0.05), 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  --shadow-phosphor: none;
+  --shadow-panel: none;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
   /* nothing may widen the layout viewport on phones (e.g. fallback-font
      text before the web fonts arrive); clip, unlike hidden, keeps sticky */
   overflow-x: clip;
@@ -74,9 +79,6 @@ body {
   font-size: 17px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* graticule dots: the instrument's faint measuring grid, site-wide */
-  background-image: radial-gradient(rgba(235, 231, 220, 0.06) 1px, transparent 1.2px);
-  background-size: 32px 32px;
 }
 
 ::selection {
@@ -138,92 +140,21 @@ body {
   background-size: 64px 64px;
 }
 
-/* ticker tape / marquee: CSS-driven, paused on hover, static under
-   reduced motion (components render a static line instead) */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-.marquee-pause:hover .animate-marquee,
-.marquee-pause:focus-within .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* LED status pip */
-@keyframes led {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-.led {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--color-accent);
-  box-shadow: 0 0 8px var(--color-accent);
-  animation: led 2.4s ease-in-out infinite;
-}
-
-/* Probe cursor: native cursor hidden only while the probe is running
-   (fine pointer, not reduced motion, not switched off). */
-html.probe-on,
-html.probe-on * {
-  cursor: none !important;
-}
-html.probe-on input,
-html.probe-on textarea {
-  cursor: text !important;
-}
-
-/* CRT mode (Konami code easter egg): scanlines + phosphor bloom. Static —
-   nothing flickers. */
-html.crt body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-}
-/* backdrop-filter on the overlay, not `filter` on #root: a filter would
-   make #root the containing block for every fixed element (header, probe) */
-html.crt body::after {
-  backdrop-filter: saturate(1.25) contrast(1.05);
-}
-html.crt #root {
-  text-shadow: 0 0 6px rgba(255, 176, 0, 0.35);
-}
-
-/* Route change: a scanline "channel switch" wipe (View Transitions API). */
+/* Page change: a soft fade. */
 ::view-transition-old(root) {
-  animation: vt-out 0.32s var(--ease-switch) both;
+  animation: vt-out 0.35s ease both;
 }
 ::view-transition-new(root) {
-  animation: vt-in 0.42s var(--ease-sweep) both;
+  animation: vt-in 0.6s ease both;
 }
 @keyframes vt-out {
   to {
     opacity: 0;
-    transform: scale(1, 0.985);
-    filter: brightness(1.6);
   }
 }
 @keyframes vt-in {
   from {
-    clip-path: inset(0 0 100% 0);
+    opacity: 0;
   }
 }
 ::view-transition-group(*) {
@@ -325,3 +256,79 @@ html.crt #root {
 .group:hover .pixel-cell {
   animation: pixel-ripple 0.9s var(--ease-sweep) both;
 }
+/* Morning-after pages. Keep the shared home components independent. */
+.morning{color:var(--color-paper);font-family:var(--font-body);font-size:20px;font-optical-sizing:auto}
+.morning-shell{padding:clamp(112px,11vw,168px) clamp(24px,5vw,96px) 40px}
+.issue-page{padding-top:clamp(40px,6vw,96px)}
+.morning .interface,.morning button,.morning input,.morning summary{font-family:var(--font-mono);font-size:15px}
+.morning .readout{font-size:15px;text-transform:none;letter-spacing:0;font-variation-settings:normal}
+.morning :is(h1,h2,h3){font-family:var(--font-display);font-weight:400!important;font-optical-sizing:auto;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.1!important;font-stretch:normal!important}
+.morning-heading{max-width:840px;margin-bottom:clamp(40px,7vw,88px)}
+.morning-heading>a{font-family:var(--font-mono);font-size:15px}
+.morning-heading h1{font-size:clamp(48px,7vw,104px);margin:28px 0 20px;max-width:17ch;overflow-wrap:break-word}
+.morning-heading p{max-width:62ch;margin-top:16px}
+.morning a:hover{text-decoration:underline;text-underline-offset:4px}
+.morning-button{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:var(--color-sun);color:var(--color-ink)}
+.morning-footer{margin-top:100px;border-top:1px solid var(--color-line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.morning-footer nav{display:flex;gap:20px;flex-wrap:wrap}
+.issue-index{max-width:940px}
+.issue-index article{padding:32px 0 44px;border-top:1px solid var(--color-line)}
+.issue-index h2{font-size:clamp(32px,4.8vw,58px);margin:14px 0}
+.issue-index article>p:last-child{max-width:66ch}
+.reading-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.issue-article{min-width:0;width:100%;max-width:700px;justify-self:center;font-size:20px}
+.issue-article :is(p,li,blockquote){line-height:1.65}
+.issue-article h2{font-size:clamp(30px,4vw,44px)}
+.issue-article h2>span{font-weight:400;text-transform:none;font-stretch:normal;line-height:1.15}
+.issue-article .copy{max-width:66ch}
+.issue-article figure{max-width:calc(100% + 96px)}
+.issue-hook{font-size:clamp(22px,3vw,30px);font-style:italic}
+.reading-rail,.progress-rail{display:none}
+.reading-progress{position:sticky;top:112px;width:90px;text-align:center}
+.reading-progress span{display:block;margin-top:10px}
+@media(min-width:1280px){.reading-grid{grid-template-columns:190px minmax(0,700px) 90px;justify-content:space-between;gap:42px}.reading-rail,.progress-rail{display:block}}
+@media(max-width:1279px){.issue-article figure{margin-inline:0}}
+.morning .panel{background:transparent;border:0;box-shadow:none}
+.morning .graticule{background-image:none}
+.morning .glow{ text-shadow:none }
+.morning .led,.morning .text-outline{display:none}
+.morning .text-xs,.morning .text-sm,.morning [class*="text-[1"],.morning .readout{font-size:max(15px,1em)}
+.morning [class*="text-paper/"]{color:var(--color-paper)}
+.morning [class*="text-accent/"]{color:var(--color-accent)}
+.morning [class*="text-teal/"]{color:var(--color-teal)}
+.morning [class*="text-ink/"]{color:var(--color-ink)}
+.morning .bg-accent.text-ink{background:var(--color-sun)}
+.morning .bg-accent\/10{background:var(--color-panel)}
+.morning button:not([disabled]){cursor:pointer}
+.morning input:focus-visible,.morning button:focus-visible,.morning summary:focus-visible,.morning a:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;animation:none}
+.portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"pond" "picker" "details";gap:28px;align-items:start}
+@media(min-width:960px){.portfolio-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"picker pond" "picker details";grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,72px)}}
+.portfolio-grid>*{min-width:0}
+.portfolio-page.morning-shell{width:100%;max-width:none;padding-inline:clamp(24px,5vw,96px)}
+.portfolio-picker{grid-area:picker}
+.portfolio-pond{grid-area:pond;min-width:0}
+.portfolio-details{grid-area:details}
+.pond-result{position:relative;isolation:isolate;overflow:hidden;margin:0;height:420px;background:linear-gradient(#12443a,#0f2a26);color:#eff4e9}
+.pond-result svg{display:block;width:100%;height:calc(100% - 94px)}
+.pond-number{display:flex;align-items:center;gap:16px;position:absolute;bottom:18px;left:24px;font:15px/1.4 var(--font-mono);color:#eff4e9}
+.pond-value{font:400 clamp(38px,5vw,64px)/.9 var(--font-display);letter-spacing:-.02em}
+.pond-number strong{font-weight:500}
+.pond-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#eff4e9;font:16px/1.5 var(--font-mono)}
+.pond-note{font:15px/1.5 var(--font-mono);margin:10px 0 0;color:var(--color-paper)}
+.weight-value{min-width:65px;font-size:15px;white-space:nowrap}
+.pond-stem{stroke-dasharray:1;stroke-dashoffset:0;animation:pond-grow 600ms ease-out both}
+@keyframes pond-grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:599px){.pond-lily-shape{transform:scaleY(.68);transform-origin:0 0}}
+@media(max-width:959px){.pond-result{height:clamp(280px,38vh,360px)}.pond-result svg{height:calc(100% - 70px)}.pond-number{bottom:12px;left:16px}.pond-note{margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.pond-stem{animation:none}}
+.intro-lesson{border-block:1px solid var(--color-line);padding:16px 0}
+.intro-lesson summary{cursor:pointer}
+.palette.panel{background:var(--color-panel);border:1px solid var(--color-line)}
+.morning .heat-cell{animation:none}
+.morning svg [tabindex]:focus{outline:2px solid var(--color-ink)}
+.morning .text-paper\/55{color:var(--color-paper)}
+.morning .shadow-lg{box-shadow:none}
+@media(prefers-reduced-motion:reduce){.morning *{scroll-behavior:auto!important}}
+
+/* Inner routes use a short crossfade rather than the old channel wipe. */
+.morning .tabular-nums{font-variant-numeric:normal}

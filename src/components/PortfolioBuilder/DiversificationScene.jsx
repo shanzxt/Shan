@@ -6,8 +6,8 @@ import HoverDetail from "./HoverDetail";
 // Same two colors the correlation heatmap uses, so "amber = moves
 // together / teal = moves independently" stays one consistent color
 // language across the tool instead of introducing a third meaning.
-const TEAL = [0x4e, 0x7c, 0x7a];
-const ACCENT = [0xff, 0xb0, 0x00];
+const TEAL = [0x2c, 0x6e, 0x62];
+const ACCENT = [0xf4, 0xae, 0x45];
 
 const AMPLITUDE = 110; // px — how far a fund's floor position can spread from center
 const TILT_DEG = 55; // stage rotateX — viewing angle onto the floor
@@ -262,8 +262,8 @@ export default function DiversificationScene({ stats, fundsById }) {
         <motion.div
           className="relative"
           style={{ height: 320, transformStyle: "preserve-3d" }}
-          animate={{ rotateY: [-6, 6, -6] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ rotateY: 0 }}
+          
         >
           <div
             className="absolute inset-0"
@@ -411,8 +411,8 @@ export default function DiversificationScene({ stats, fundsById }) {
                         height: 32,
                         border: "1.5px solid var(--color-teal)",
                       }}
-                      animate={{ opacity: [0.85, 0.35, 0.85], scale: [1, 1.12, 1] }}
-                      transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                      
+                      
                     />
                   )}
 

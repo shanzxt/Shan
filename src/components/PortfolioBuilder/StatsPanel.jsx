@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Info, X } from "lucide-react";
-import { EASE_OUT, SPRING_SNAP } from "../../lib/motion";
-import EffectiveNGauge from "./EffectiveNGauge";
+import { EASE_OUT } from "../../lib/motion";
+
 
 function formatPercent(x, decimals = 2) {
   return `${(x * 100).toFixed(decimals)}%`;
@@ -15,8 +15,7 @@ function ConfidenceNote({ detail }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
+        aria-expanded={open}
         aria-label="Confidence note"
         className="text-paper/50 transition-colors hover:text-teal"
       >
@@ -29,7 +28,7 @@ function ConfidenceNote({ detail }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.15 }}
-            className="absolute left-1/2 top-full z-10 mt-2 w-64 -translate-x-1/2 border border-line bg-bg p-3 text-left text-xs leading-snug text-paper/70 shadow-lg"
+            className="absolute left-0 top-full z-10 mt-2 w-56 border border-line bg-bg p-3 text-left text-xs leading-snug text-paper/70 shadow-lg"
           >
             {detail}
           </motion.div>
@@ -52,29 +51,9 @@ export default function StatsPanel({
   const betWord = roundedEffectiveN === 1 ? "bet" : "bets";
 
   return (
-    <div className="flex flex-col gap-6 panel p-5">
+    <div className="flex flex-col gap-6 border-b border-line pb-8">
       <div className="flex flex-col items-center gap-1 text-center">
-        <span className="readout text-teal">effective number of bets</span>
-
         <div className="relative flex flex-col items-center gap-1">
-          <EffectiveNGauge value={stats.effective_n} max={stats.n_funds_selected} />
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={stats.effective_n.toFixed(3)}
-              initial={{ opacity: 0, scale: 0.75, y: -6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={SPRING_SNAP}
-              className="glow block font-display text-6xl font-[800] tabular-nums text-accent [font-stretch:85%]"
-            >
-              {stats.effective_n.toFixed(2)}
-            </motion.span>
-          </AnimatePresence>
-
-          <span className="text-xs text-paper/55">
-            out of {stats.n_funds_selected} fund{stats.n_funds_selected === 1 ? "" : "s"} selected
-          </span>
-
           <p className="max-w-xs text-[13px] text-paper/60">
             You're holding {stats.n_funds_selected} {fundWord} but making
             about {roundedEffectiveN} genuinely different {betWord}.
@@ -103,7 +82,7 @@ export default function StatsPanel({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.2 }}
-                className="relative z-20 mt-1 w-72 border border-line bg-bg p-3 text-left text-xs leading-snug text-paper/70 shadow-lg"
+                className="relative z-20 mt-1 w-full max-w-72 border border-line bg-bg p-3 text-left text-xs leading-snug text-paper/70 shadow-lg"
               >
                 <button
                   type="button"

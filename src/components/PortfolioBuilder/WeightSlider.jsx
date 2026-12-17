@@ -6,7 +6,7 @@ const DEBOUNCE_MS = 120;
 // Local value updates instantly (so the thumb feels responsive); the
 // commit to parent state — which triggers a portfolio-stats recompute —
 // is debounced so dragging doesn't fire a recompute on every mousemove.
-export default function WeightSlider({ fundId, value, allWeights, onChange, color }) {
+export default function WeightSlider({ fundId, fundName, value, allWeights, onChange, color }) {
   const [localValue, setLocalValue] = useState(value);
   const timeoutRef = useRef(null);
 
@@ -51,6 +51,7 @@ export default function WeightSlider({ fundId, value, allWeights, onChange, colo
     <div className="flex items-center gap-2">
       <input
         type="range"
+        aria-label={`Weight of ${fundName}`}
         min={0}
         max={5}
         step={0.1}
@@ -58,11 +59,11 @@ export default function WeightSlider({ fundId, value, allWeights, onChange, colo
         onChange={handleInput}
         onMouseUp={handleCommit}
         onTouchEnd={handleCommit}
-        className="h-1 w-full cursor-pointer appearance-none rounded-full bg-paper/15 accent-accent"
+        className="h-6 min-w-0 flex-1 cursor-pointer rounded-full bg-paper/15 accent-accent"
         style={{ accentColor: color ?? "var(--color-accent)" }}
       />
-      <span className="w-12 shrink-0 text-right font-mono text-xs tabular-nums text-paper/50">
-        {displayPercent.toFixed(1)}%
+      <span className="weight-value shrink-0 text-right font-mono text-paper/50">
+        {Number(displayPercent.toFixed(1))}%
       </span>
     </div>
   );

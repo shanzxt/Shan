@@ -1,12 +1,3 @@
-import { motion, useReducedMotion } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
-import { EASE_OUT } from "../lib/motion"
-import KineticHeading from "./KineticHeading"
-import SectionHeader from "./SectionHeader"
-
-// Every claim here is already published in n2-Diversification/Code's own
-// docs (CLAUDE.md, README.md, GOTCHAS.md) — this restates them in a bento
-// layout rather than introducing anything new.
 const cells = [
   {
     tag: "Pipeline",
@@ -29,55 +20,5 @@ const cells = [
 ]
 
 export default function UnderTheHood() {
-  const reduceMotion = useReducedMotion()
-
-  return (
-    <section className="mt-24">
-      <SectionHeader channel="CH-07.3" label="under the hood" />
-      <KineticHeading
-        as="h2"
-        className="mt-8 max-w-3xl font-display text-4xl font-[800] uppercase leading-[0.92] tracking-tight text-paper [font-stretch:80%] sm:text-6xl"
-      >
-        How this tool actually gets its numbers
-      </KineticHeading>
-
-      <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {cells.map((c, i) => (
-          <motion.div
-            key={c.tag}
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0 }}
-            transition={{ duration: 0.6, delay: reduceMotion ? 0 : i * 0.08, ease: EASE_OUT }}
-            className={`panel group relative overflow-hidden p-6 transition-colors duration-300 hover:border-accent/40 sm:p-8 ${
-              i === 0 || i === 3 ? "lg:col-span-7" : "lg:col-span-5"
-            }`}
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-6 -right-2 font-display text-[7rem] font-[900] leading-none text-paper/[0.05] transition-colors duration-500 group-hover:text-accent/15"
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span className="readout flex items-center gap-2 text-accent">
-              <span className="h-px w-5 bg-accent" aria-hidden="true" />
-              {c.tag}
-            </span>
-            <p className="relative mt-4 text-[17px] leading-relaxed text-paper/80">{c.body}</p>
-            {c.href && (
-              <a
-                href={c.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group/link relative mt-5 inline-flex items-center gap-1.5 font-mono text-[12px] text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
-              >
-                {c.linkLabel}
-                <ArrowUpRight size={12} className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-              </a>
-            )}
-          </motion.div>
-        ))}
-      </div>
-    </section>
-  )
+ return <section className="mt-24 border-t border-line pt-12"><h2 className="text-4xl">How this tool actually gets its numbers</h2><dl className="mt-8">{cells.map(c=><div className="border-b border-line py-5" key={c.tag}><dt className="interface font-semibold">{c.tag}</dt><dd className="mt-2">{c.body}{c.href && <a className="block underline mt-2" href={c.href} target="_blank" rel="noreferrer">{c.linkLabel}</a>}</dd></div>)}</dl></section>
 }

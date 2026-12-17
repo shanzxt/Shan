@@ -16,6 +16,7 @@ import FundList from "./FundList";
 import CorrelationHeatmap from "./CorrelationHeatmap";
 import StatsPanel from "./StatsPanel";
 import DiversificationScene from "./DiversificationScene";
+import PondResult from "./PondResult";
 
 const UNIVERSE_FUND_IDS = fundsData.funds
   .map((f) => f.id)
@@ -176,11 +177,8 @@ export default function FundPickerTool() {
   }, [stats]);
 
   return (
-    <div className="w-full max-w-5xl flex flex-col gap-10">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <span className="readout text-teal">
-          now with real funds
-        </span>
+    <div className="w-full flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
         <h2 className="max-w-3xl font-display text-4xl font-[800] uppercase leading-[0.92] tracking-tight text-paper [font-stretch:80%] sm:text-5xl">
           Build a portfolio from the 45-fund universe
         </h2>
@@ -190,12 +188,12 @@ export default function FundPickerTool() {
         </p>
       </div>
 
-      <p className="max-w-md text-center text-[13px] text-teal">
+      <p className="max-w-xl text-[13px] text-teal">
         Try it: start all-equity, then add one low-correlation fund and watch
-        what happens to the number on the right.
+        what happens to the number of effective bets.
       </p>
 
-      <div className="flex flex-wrap justify-center gap-3 font-mono text-sm">
+      <div className="flex flex-wrap gap-3 font-mono text-sm">
         {[ALL_EQUITY_PRESET, EQUITY_PLUS_DEBT_PRESET].map((preset) => {
           const on = highlightPreset === preset.label;
           return (
@@ -233,16 +231,18 @@ export default function FundPickerTool() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <FundList
+      <div className="portfolio-grid">
+        <div className="portfolio-picker"><FundList
           funds={fundsData.funds.filter((f) => !EXCLUDED_FUND_IDS.includes(f.id))}
           weights={weights}
           onAdd={addFund}
           onRemove={removeFund}
           onWeightChange={setWeight}
-        />
+        /></div>
 
-        <div className="flex flex-col gap-8">
+        <div className="portfolio-pond"><PondResult stats={stats} fundsById={FUNDS_BY_ID} selectedCount={weights.size} />{stats && <p className="pond-note">Leaves follow fund weights. Stems follow the strongest of the displayed factor loadings. Root sizes illustrate effective N, not factor risk shares; a root may have no fund for which it is dominant.</p>}</div>
+
+        <div className="portfolio-details flex flex-col gap-8">
           <AnimatePresence mode="wait">
             {stats ? (
               <motion.div
@@ -277,7 +277,7 @@ export default function FundPickerTool() {
             corr={UNIVERSE_CORR}
           />
 
-          <DiversificationScene stats={stats} fundsById={FUNDS_BY_ID} />
+          {stats?.n_funds_selected >= 2 && <details className="intro-lesson"><summary>Factor loadings</summary><DiversificationScene stats={stats} fundsById={FUNDS_BY_ID} /></details>}
         </div>
       </div>
     </div>
