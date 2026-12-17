@@ -1,4 +1,14 @@
-# PROGRESS: feature/next-level
+# PROGRESS
+
+## December 2026: the pond
+- New design of the whole site. Read `DESIGN.md` first. Home is `src/pond/`; all other pages are reading pages.
+- The portfolio tool shows the result as a pond (`PortfolioBuilder/PondResult.jsx`, `pondLayout.js`). The maths engine is unchanged.
+- The version before this one is commit `2137334`.
+- Not tested yet: Safari, Firefox, a real phone.
+
+The notes below are about the old design. Parts of them are out of date.
+
+## Old notes: feature/next-level
 
 Resume here. See ROADMAP.md for the ranked item list and definitions of done.
 Branch: `feature/next-level` (from `staging`). Nothing pushed; commit locally only.

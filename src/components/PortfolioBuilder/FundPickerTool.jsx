@@ -179,9 +179,6 @@ export default function FundPickerTool() {
   return (
     <div className="w-full flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <span className="readout text-teal">
-          now with real funds
-        </span>
         <h2 className="max-w-3xl font-display text-4xl font-[800] uppercase leading-[0.92] tracking-tight text-paper [font-stretch:80%] sm:text-5xl">
           Build a portfolio from the 45-fund universe
         </h2>
@@ -193,7 +190,7 @@ export default function FundPickerTool() {
 
       <p className="max-w-xl text-[13px] text-teal">
         Try it: start all-equity, then add one low-correlation fund and watch
-        what happens to the number on the right.
+        what happens to the number of effective bets.
       </p>
 
       <div className="flex flex-wrap gap-3 font-mono text-sm">
@@ -235,15 +232,17 @@ export default function FundPickerTool() {
       </div>
 
       <div className="portfolio-grid">
-        <FundList
+        <div className="portfolio-picker"><FundList
           funds={fundsData.funds.filter((f) => !EXCLUDED_FUND_IDS.includes(f.id))}
           weights={weights}
           onAdd={addFund}
           onRemove={removeFund}
           onWeightChange={setWeight}
-        />
+        /></div>
 
-        <div className="flex flex-col gap-8">
+        <div className="portfolio-pond"><PondResult stats={stats} fundsById={FUNDS_BY_ID} selectedCount={weights.size} />{stats && <p className="pond-note">Leaves follow fund weights. Stems follow the strongest of the displayed factor loadings. Root sizes illustrate effective N, not factor risk shares; a root may have no fund for which it is dominant.</p>}</div>
+
+        <div className="portfolio-details flex flex-col gap-8">
           <AnimatePresence mode="wait">
             {stats ? (
               <motion.div
@@ -252,7 +251,6 @@ export default function FundPickerTool() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: EASE_OUT }}
               >
-                <PondResult stats={stats} />
                 <StatsPanel
                   stats={stats}
                   highlightPreset={highlightPreset}

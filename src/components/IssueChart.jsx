@@ -51,7 +51,7 @@ export function SignalChart({ chart }) {
           <LineChart data={data} margin={{ top: 8, right: 10, bottom: 0, left: 0 }}>
             <CartesianGrid stroke="var(--color-line)" />
             <XAxis dataKey="year" tick={tick} axisLine={{ stroke: "var(--color-line)" }} tickLine={false} />
-            <YAxis tick={tick} axisLine={false} tickLine={false} width={52} tickFormatter={(v) => `₹${v}L`} />
+            <YAxis tick={tick} axisLine={false} tickLine={false} width={64} tickFormatter={(v) => `₹${v}L`} />
             <Tooltip
               content={<ScopeTooltip series={chart.series} />}
               cursor={{ stroke: "var(--color-teal)", strokeDasharray: "3 3" }}

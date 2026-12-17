@@ -59,11 +59,11 @@ export default function WeightSlider({ fundId, fundName, value, allWeights, onCh
         onChange={handleInput}
         onMouseUp={handleCommit}
         onTouchEnd={handleCommit}
-        className="h-6 w-full cursor-pointer rounded-full bg-paper/15 accent-accent"
+        className="h-6 min-w-0 flex-1 cursor-pointer rounded-full bg-paper/15 accent-accent"
         style={{ accentColor: color ?? "var(--color-accent)" }}
       />
-      <span className="w-12 shrink-0 text-right font-mono text-xs tabular-nums text-paper/50">
-        {displayPercent.toFixed(1)}%
+      <span className="weight-value shrink-0 text-right font-mono text-paper/50">
+        {Number(displayPercent.toFixed(1))}%
       </span>
     </div>
   );

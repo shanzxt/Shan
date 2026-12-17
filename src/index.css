@@ -301,11 +301,26 @@ body {
 .morning .bg-accent\/10{background:var(--color-panel)}
 .morning button:not([disabled]){cursor:pointer}
 .morning input:focus-visible,.morning button:focus-visible,.morning summary:focus-visible,.morning a:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;animation:none}
-.portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
-@media(min-width:960px){.portfolio-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}}
+.portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"pond" "picker" "details";gap:28px;align-items:start}
+@media(min-width:960px){.portfolio-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"picker pond" "picker details";grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,72px)}}
 .portfolio-grid>*{min-width:0}
-.pond-result{margin:0 0 24px;border-bottom:1px solid var(--color-line);padding-bottom:20px;text-align:center}
-.pond-result svg{display:block;width:100%;max-width:520px;margin:auto}
+.portfolio-page.morning-shell{width:100%;max-width:none;padding-inline:clamp(24px,5vw,96px)}
+.portfolio-picker{grid-area:picker}
+.portfolio-pond{grid-area:pond;min-width:0}
+.portfolio-details{grid-area:details}
+.pond-result{position:relative;isolation:isolate;overflow:hidden;margin:0;height:420px;background:linear-gradient(#12443a,#0f2a26);color:#eff4e9}
+.pond-result svg{display:block;width:100%;height:calc(100% - 94px)}
+.pond-number{display:flex;align-items:center;gap:16px;position:absolute;bottom:18px;left:24px;font:15px/1.4 var(--font-mono);color:#eff4e9}
+.pond-value{font:400 clamp(38px,5vw,64px)/.9 var(--font-display);letter-spacing:-.02em}
+.pond-number strong{font-weight:500}
+.pond-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#eff4e9;font:16px/1.5 var(--font-mono)}
+.pond-note{font:15px/1.5 var(--font-mono);margin:10px 0 0;color:var(--color-paper)}
+.weight-value{min-width:65px;font-size:15px;white-space:nowrap}
+.pond-stem{stroke-dasharray:1;stroke-dashoffset:0;animation:pond-grow 600ms ease-out both}
+@keyframes pond-grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:599px){.pond-lily-shape{transform:scaleY(.68);transform-origin:0 0}}
+@media(max-width:959px){.pond-result{height:clamp(280px,38vh,360px)}.pond-result svg{height:calc(100% - 70px)}.pond-number{bottom:12px;left:16px}.pond-note{margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.pond-stem{animation:none}}
 .intro-lesson{border-block:1px solid var(--color-line);padding:16px 0}
 .intro-lesson summary{cursor:pointer}
 .palette.panel{background:var(--color-panel);border:1px solid var(--color-line)}
@@ -316,3 +331,4 @@ body {
 @media(prefers-reduced-motion:reduce){.morning *{scroll-behavior:auto!important}}
 
 /* Inner routes use a short crossfade rather than the old channel wipe. */
+.morning .tabular-nums{font-variant-numeric:normal}

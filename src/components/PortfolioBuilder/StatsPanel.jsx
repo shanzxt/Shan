@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Info, X } from "lucide-react";
-import { EASE_OUT, SPRING_SNAP } from "../../lib/motion";
+import { EASE_OUT } from "../../lib/motion";
 
 
 function formatPercent(x, decimals = 2) {
@@ -53,27 +53,7 @@ export default function StatsPanel({
   return (
     <div className="flex flex-col gap-6 border-b border-line pb-8">
       <div className="flex flex-col items-center gap-1 text-center">
-        <span className="readout text-teal">effective number of bets</span>
-
         <div className="relative flex flex-col items-center gap-1">
-          
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={stats.effective_n.toFixed(3)}
-              initial={{ opacity: 0, scale: 0.75, y: -6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={SPRING_SNAP}
-              className="glow block font-display text-7xl font-[400] tabular-nums text-accent [font-stretch:85%]"
-            >
-              {stats.effective_n.toFixed(2)}
-            </motion.span>
-          </AnimatePresence>
-
-          <span className="text-xs text-paper/55">
-            out of {stats.n_funds_selected} fund{stats.n_funds_selected === 1 ? "" : "s"} selected
-          </span>
-
           <p className="max-w-xs text-[13px] text-paper/60">
             You're holding {stats.n_funds_selected} {fundWord} but making
             about {roundedEffectiveN} genuinely different {betWord}.

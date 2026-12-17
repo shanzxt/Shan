@@ -35,7 +35,7 @@ export default function FundList({ funds, weights, onAdd, onRemove, onWeightChan
   return (
     <div className="flex flex-col gap-5">
       <p className="text-[13px] text-paper/60">
-        Pick a few funds below, or tap a preset. Every number on the right
+        Pick a few funds below, or tap a preset. Every number
         updates as you go.
       </p>
 
