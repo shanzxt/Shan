@@ -1,26 +1,16 @@
 import { Suspense, lazy, useEffect, useRef } from "react"
 import { Routes, Route, useLocation } from "react-router-dom"
 import { Analytics } from "@vercel/analytics/react"
-import Footer from "./components/Footer"
-import Hero from "./components/Hero"
-import ProofStrip from "./components/ProofStrip"
-import WhatIDo from "./components/WhatIDo"
-import Work from "./components/Work"
 import Effects from "./components/chrome/Effects"
 import ErrorBoundary from "./components/chrome/ErrorBoundary"
-import GrainOverlay from "./components/chrome/GrainOverlay"
 import Header from "./components/chrome/Header"
 import RouteFallback from "./components/chrome/RouteFallback"
 import NotFound from "./pages/NotFound"
+import Home from "./pond/Home"
 import { isInitialLoad, trackLocation } from "./lib/firstLoad"
 import { routeChunks } from "./lib/routeChunks"
-import { scrollToElement, scrollToTop } from "./lib/scroll"
+import { scrollToTop } from "./lib/scroll"
 import { supportsViewTransitions } from "./lib/transition"
-
-// Recharts and the newsletter data pull their own weight — split out of
-// the main bundle since they only matter once someone scrolls down.
-const Newsletter = lazy(routeChunks.newsletter)
-const DataTicker = lazy(() => import("./components/DataTicker"))
 
 // Framer Motion-heavy interactive demo, only needed on its own route.
 const PortfolioBuilder = lazy(routeChunks.portfolio)
@@ -48,35 +38,6 @@ function RouteEffects() {
   return null
 }
 
-function Home() {
-  const location = useLocation()
-
-  // Header nav links always go through `/#id` (works whether the reader is
-  // already on `/` or crossing over from `/portfolio`); this makes the
-  // cross-route case actually scroll once the route lands.
-  useEffect(() => {
-    if (!location.hash) return
-    const el = document.querySelector(location.hash)
-    if (el) scrollToElement(el)
-  }, [location])
-
-  return (
-    <div>
-      <Hero />
-      <Suspense fallback={<div className="h-[52px] border-y hr-line" />}>
-        <DataTicker />
-      </Suspense>
-      <ProofStrip />
-      <WhatIDo />
-      <Suspense fallback={<div className="min-h-[400px]" />}>
-        <Newsletter />
-      </Suspense>
-      <Work />
-      <Footer />
-    </div>
-  )
-}
-
 function Lazy({ children }) {
   return <Suspense fallback={<RouteFallback />}>{children}</Suspense>
 }
@@ -96,7 +57,6 @@ export default function App() {
       >
         Skip to content
       </a>
-      <GrainOverlay />
       <Header />
       <RouteEffects />
       <main id="main" tabIndex={-1} className="outline-none">

@@ -14,7 +14,7 @@ export const FEED_PATH = "/feed.xml"
 // Home keeps the description already in `index.html`; this one is only the
 // fallback for social cards and pages without their own.
 export const DEFAULT_DESCRIPTION =
-  "Shantanu Somwanshi — instrumentation engineer and writer of a personal finance & investing newsletter, with the code shipped publicly."
+  "Shantanu Somwanshi writes a newsletter on personal finance and builds the software behind it."
 
 const person = {
   "@type": "Person",
